@@ -168,3 +168,7 @@ Operador confirmó 28/28 pruebas y 66/66 archivos BTC alineados con BLUR. Se añ
 ## Estado — reconciliación de cobertura
 
 41/41 pruebas y piloto batch (30 auditados, 10 descargados) reportados por el operador. Se añade reconciliación offline de plan, auditoría, manifiesto y base normalizada. Ver [fase 3 — cobertura](docs/phase-03-coverage.md). Pendientes ejecución masiva, validación de nuevas pruebas y universo histórico.
+
+## Estado — expedientes por posición
+
+Operador confirmó 4.383 archivos normalizados sin errores (682.634 filas). Se agrega perfil por posición/offset desde base existente, con separación de features, derivados retrospectivos y resultados observados. Ver [fase 3 — expedientes](docs/phase-03-profiles.md). Pendientes pruebas locales, reconciliación y referencia BTC completa.

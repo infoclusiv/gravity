@@ -79,8 +79,19 @@ def main():
     rec = sub.add_parser("reconcile")
     for name in ("plan","audit","manifest","database","output"):
         rec.add_argument("--"+name,type=Path,required=True)
+    prof = sub.add_parser("profiles")
+    for name in ("database","catalog","output"):
+        prof.add_argument("--"+name,type=Path,required=True)
+    prof.add_argument("--offset",action="append",required=True)
+    prof.add_argument("--benchmark-db",type=Path)
     args = parser.parse_args()
     try:
+        if args.command == "profiles":
+            import sys
+            from gravity.profiler import profiles
+            print(json.dumps(profiles(args.database,args.catalog,args.output,args.offset,args.benchmark_db,
+                                      progress=lambda line: print(line,file=sys.stderr,flush=True)),indent=2))
+            return 0
         if args.command == "reconcile":
             from gravity.reconcile import reconcile
             print(json.dumps(reconcile(args.plan,args.audit,args.manifest,args.database,args.output),indent=2))

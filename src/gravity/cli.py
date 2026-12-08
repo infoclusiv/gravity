@@ -39,8 +39,34 @@ def main():
     snap.add_argument("--database", type=Path, required=True)
     snap.add_argument("--symbol", required=True)
     snap.add_argument("--as-of", required=True)
+    bench = sub.add_parser("benchmark-audit")
+    bench.add_argument("--audit", type=Path, required=True)
+    bench.add_argument("--output", type=Path, required=True)
+    bench.add_argument("--symbol", default="BTCUSDT")
+    bench.add_argument("--online", action="store_true")
+    comp = sub.add_parser("compare")
+    comp.add_argument("--database", type=Path, required=True)
+    comp.add_argument("--benchmark-db", type=Path, required=True)
+    comp.add_argument("--symbol", required=True)
+    comp.add_argument("--benchmark-symbol", default="BTCUSDT")
+    comp.add_argument("--as-of", required=True)
+    sens = sub.add_parser("timezone-scenarios")
+    sens.add_argument("--catalog", type=Path, required=True)
+    sens.add_argument("--database", type=Path, required=True)
+    sens.add_argument("--symbol", required=True)
+    sens.add_argument("--offset", action="append", required=True)
     args = parser.parse_args()
     try:
+        if args.command in {"benchmark-audit","compare","timezone-scenarios"}:
+            from gravity.benchmark import audit_benchmark, compare, timezone_scenarios
+            if args.command == "benchmark-audit":
+                result = audit_benchmark(args.audit,args.output,args.symbol,args.online)
+            elif args.command == "compare":
+                result = compare(args.database,args.benchmark_db,args.symbol,args.benchmark_symbol,args.as_of)
+            else:
+                result = timezone_scenarios(args.catalog,args.database,args.symbol,args.offset)
+            print(json.dumps(result,indent=2))
+            return 0
         if args.command == "features":
             from gravity.features import build_features
             print(json.dumps(build_features(args.database,args.output),indent=2))

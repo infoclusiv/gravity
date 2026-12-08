@@ -152,3 +152,7 @@ Validación reportada: 12/12 pruebas y 135/135 ZIP de BLUR disponibles y verific
 ## Estado de implementación — características exploratorias
 
 Operador confirmó 18/18 pruebas y 135/135 archivos normalizados (21.195 filas). Primer motor de features de velas horarias con ventanas causales, snapshot con offset explícito y diagnóstico de cadencia. Ver [fase 3 — features](docs/phase-03-features.md). Pendientes validación, universo histórico, BTC y disponibilidad de derivados.
+
+## Estado — referencia BTC
+
+24/24 pruebas y 1.584 filas de features de BLUR verificadas por el operador. Se añade auditoría de velas BTC alineadas, comparación de retornos y sensibilidad horaria explícita. Ver [fase 3 — benchmark](docs/phase-03-benchmark.md). Pendientes ejecución, contexto transversal y confirmación del trader.

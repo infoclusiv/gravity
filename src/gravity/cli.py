@@ -5,6 +5,7 @@ from datetime import date
 from pathlib import Path
 from gravity.catalog import read_catalog, summarize
 from gravity.coverage import INTERVALS, plan, write_audit
+from gravity.collector import read_audit, collect
 
 
 def main():
@@ -22,8 +23,23 @@ def main():
     audit.add_argument("--as-of", type=date.fromisoformat)
     audit.add_argument("--limit", type=int)
     audit.add_argument("--online", action="store_true")
+    download = sub.add_parser("collect")
+    download.add_argument("--audit", type=Path, required=True)
+    download.add_argument("--root", type=Path, default=Path("data/raw/binance/um"))
+    download.add_argument("--manifest", type=Path, required=True)
+    download.add_argument("--limit", type=int)
     args = parser.parse_args()
     try:
+        if args.command == "collect":
+            rows = read_audit(args.audit)
+            if args.limit is not None and args.limit <= 0:
+                raise ValueError("Limit must be positive")
+            selected = rows[:args.limit] if args.limit is not None else rows
+            if not selected:
+                raise ValueError("No available archives in audit")
+            counts = collect(selected, args.root, args.manifest)
+            print(json.dumps({"available_total": len(rows), "attempted": len(selected), "statuses": counts}, indent=2))
+            return 1 if counts.get("error") else 0
         rows = read_catalog(args.input)
         if args.command == "catalog":
             result = summarize(rows)
@@ -48,4 +64,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

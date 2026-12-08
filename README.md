@@ -140,3 +140,7 @@ Este proyecto es de investigación, no asesoramiento financiero ni promesa de re
 ## Estado de implementación — fase 1
 
 Primer incremento del catálogo CSV y auditor de archivos Binance Vision disponible en Python. Consulta [la guía de fase 1](docs/phase-01.md) para instalar, validar, crear el plan offline y probar una muestra online. El CSV real se mantiene local; el repositorio solo contiene ejemplos sintéticos. La cobertura efectiva y los resultados de pruebas siguen pendientes de verificación.
+
+## Estado de implementación — fase 2 (incremento 1)
+
+El operador confirmó instalación, 6/6 pruebas y 12/12 respuestas HEAD disponibles en el piloto BLUR. Se añade el recolector de ZIP con SHA-256 y manifiestos. Ver [fase 2](docs/phase-02.md). Pendientes: auditoría completa, nuevas pruebas, descarga piloto, normalización y cobertura efectiva. No hay todavía una estrategia inferida.

@@ -164,3 +164,7 @@ Operador confirmó 28/28 pruebas y 66/66 archivos BTC alineados con BLUR. Se añ
 ## Estado — recolección reanudable
 
 35/35 pruebas y diagnóstico BLUR reportados por el operador. Plan de 4.388 archivos para activos observados. Se añade journal SQLite para auditoría/colección por lotes, reanudación y exportación. Ver [fase 3 — lotes](docs/phase-03-batch.md). Pendientes pruebas, piloto, cobertura efectiva y universo de control.
+
+## Estado — reconciliación de cobertura
+
+41/41 pruebas y piloto batch (30 auditados, 10 descargados) reportados por el operador. Se añade reconciliación offline de plan, auditoría, manifiesto y base normalizada. Ver [fase 3 — cobertura](docs/phase-03-coverage.md). Pendientes ejecución masiva, validación de nuevas pruebas y universo histórico.

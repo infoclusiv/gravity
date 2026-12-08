@@ -76,8 +76,15 @@ def main():
     exp.add_argument("--state", type=Path, required=True)
     exp.add_argument("--audit", type=Path, required=True)
     exp.add_argument("--manifest", type=Path, required=True)
+    rec = sub.add_parser("reconcile")
+    for name in ("plan","audit","manifest","database","output"):
+        rec.add_argument("--"+name,type=Path,required=True)
     args = parser.parse_args()
     try:
+        if args.command == "reconcile":
+            from gravity.reconcile import reconcile
+            print(json.dumps(reconcile(args.plan,args.audit,args.manifest,args.database,args.output),indent=2))
+            return 0
         if args.command.startswith("batch-"):
             import sys
             from gravity import batch

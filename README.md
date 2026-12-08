@@ -144,3 +144,7 @@ Primer incremento del catálogo CSV y auditor de archivos Binance Vision disponi
 ## Estado de implementación — fase 2 (incremento 1)
 
 El operador confirmó instalación, 6/6 pruebas y 12/12 respuestas HEAD disponibles en el piloto BLUR. Se añade el recolector de ZIP con SHA-256 y manifiestos. Ver [fase 2](docs/phase-02.md). Pendientes: auditoría completa, nuevas pruebas, descarga piloto, normalización y cobertura efectiva. No hay todavía una estrategia inferida.
+
+## Estado de implementación — fase 2 (incremento 2)
+
+Validación reportada: 12/12 pruebas y 135/135 ZIP de BLUR disponibles y verificados. Se incorpora normalización a DuckDB/Parquet, control de calidad y procedencia; pendiente probar con archivos reales. Ver [normalización](docs/phase-02-normalization.md). Se preserva incertidumbre de disponibilidad temporal; ningún dataset se declara listo para señales.

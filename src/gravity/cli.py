@@ -28,8 +28,17 @@ def main():
     download.add_argument("--root", type=Path, default=Path("data/raw/binance/um"))
     download.add_argument("--manifest", type=Path, required=True)
     download.add_argument("--limit", type=int)
+    norm = sub.add_parser("normalize")
+    norm.add_argument("--manifest", type=Path, required=True)
+    norm.add_argument("--root", type=Path, default=Path("data/raw/binance/um"))
+    norm.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:
+        if args.command == "normalize":
+            from gravity.normalize import normalize
+            report = normalize(args.manifest, args.root, args.output)
+            print(json.dumps({k:v for k,v in report.items() if k!="files"},indent=2))
+            return 1 if report["errors"] or report["skipped_failed_manifest_rows"] else 0
         if args.command == "collect":
             rows = read_audit(args.audit)
             if args.limit is not None and args.limit <= 0:

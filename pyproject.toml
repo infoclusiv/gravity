@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gravity-research"
+version = "0.1.0"
+description = "Point-in-time crypto trading research"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+gravity = "gravity.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

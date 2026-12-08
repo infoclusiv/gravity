@@ -136,3 +136,7 @@ El idioma inicial de documentación es español para facilitar la colaboración 
 Construir un catálogo local de operaciones (incluyendo flags de incertidumbre) y un auditor de cobertura de archivos públicos de Binance USD-M, comenzando por velas, funding y metrics. Probar con una pequeña muestra de posiciones de distinta duración y resultado; después ampliar a todas las observaciones y al universo histórico. Antes de interpretar entradas, verificar zona horaria, exchange y significado de los timestamps de la plataforma.
 
 Este proyecto es de investigación, no asesoramiento financiero ni promesa de rentabilidad.
+
+## Estado de implementación — fase 1
+
+Primer incremento del catálogo CSV y auditor de archivos Binance Vision disponible en Python. Consulta [la guía de fase 1](docs/phase-01.md) para instalar, validar, crear el plan offline y probar una muestra online. El CSV real se mantiene local; el repositorio solo contiene ejemplos sintéticos. La cobertura efectiva y los resultados de pruebas siguen pendientes de verificación.

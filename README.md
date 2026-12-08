@@ -156,3 +156,7 @@ Operador confirmó 18/18 pruebas y 135/135 archivos normalizados (21.195 filas).
 ## Estado — referencia BTC
 
 24/24 pruebas y 1.584 filas de features de BLUR verificadas por el operador. Se añade auditoría de velas BTC alineadas, comparación de retornos y sensibilidad horaria explícita. Ver [fase 3 — benchmark](docs/phase-03-benchmark.md). Pendientes ejecución, contexto transversal y confirmación del trader.
+
+## Estado — diagnóstico de derivados
+
+Operador confirmó 28/28 pruebas y 66/66 archivos BTC alineados con BLUR. Se añade diagnóstico retrospectivo de funding, OI y ratios con escenarios de offset explícitos; no son predictores point-in-time. Ver [fase 3 — derivados](docs/phase-03-derivatives.md). Próxima expansión: plan de todos los activos observados y recolección reanudable.

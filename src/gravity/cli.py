@@ -55,8 +55,24 @@ def main():
     sens.add_argument("--database", type=Path, required=True)
     sens.add_argument("--symbol", required=True)
     sens.add_argument("--offset", action="append", required=True)
+    deriv = sub.add_parser("derivatives")
+    deriv.add_argument("--database", type=Path, required=True)
+    deriv.add_argument("--catalog", type=Path, required=True)
+    deriv.add_argument("--trade-id", required=True)
+    deriv.add_argument("--offset", required=True)
+    deriv.add_argument("--output", type=Path)
     args = parser.parse_args()
     try:
+        if args.command == "derivatives":
+            from gravity.derivatives import derivatives_report
+            result = derivatives_report(args.database,args.catalog,args.trade_id,args.offset)
+            payload = json.dumps(result,indent=2)
+            if args.output:
+                args.output.parent.mkdir(parents=True,exist_ok=True)
+                with args.output.open("x",encoding="utf-8") as handle:
+                    handle.write(payload+"\n")
+            print(payload)
+            return 0
         if args.command in {"benchmark-audit","compare","timezone-scenarios"}:
             from gravity.benchmark import audit_benchmark, compare, timezone_scenarios
             if args.command == "benchmark-audit":

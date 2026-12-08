@@ -32,8 +32,23 @@ def main():
     norm.add_argument("--manifest", type=Path, required=True)
     norm.add_argument("--root", type=Path, default=Path("data/raw/binance/um"))
     norm.add_argument("--output", type=Path, required=True)
+    feat = sub.add_parser("features")
+    feat.add_argument("--database", type=Path, required=True)
+    feat.add_argument("--output", type=Path, required=True)
+    snap = sub.add_parser("snapshot")
+    snap.add_argument("--database", type=Path, required=True)
+    snap.add_argument("--symbol", required=True)
+    snap.add_argument("--as-of", required=True)
     args = parser.parse_args()
     try:
+        if args.command == "features":
+            from gravity.features import build_features
+            print(json.dumps(build_features(args.database,args.output),indent=2))
+            return 0
+        if args.command == "snapshot":
+            from gravity.features import snapshot
+            print(json.dumps(snapshot(args.database,args.symbol,args.as_of),indent=2))
+            return 0
         if args.command == "normalize":
             from gravity.normalize import normalize
             report = normalize(args.manifest, args.root, args.output)

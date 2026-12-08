@@ -148,3 +148,7 @@ El operador confirmó instalación, 6/6 pruebas y 12/12 respuestas HEAD disponib
 ## Estado de implementación — fase 2 (incremento 2)
 
 Validación reportada: 12/12 pruebas y 135/135 ZIP de BLUR disponibles y verificados. Se incorpora normalización a DuckDB/Parquet, control de calidad y procedencia; pendiente probar con archivos reales. Ver [normalización](docs/phase-02-normalization.md). Se preserva incertidumbre de disponibilidad temporal; ningún dataset se declara listo para señales.
+
+## Estado de implementación — características exploratorias
+
+Operador confirmó 18/18 pruebas y 135/135 archivos normalizados (21.195 filas). Primer motor de features de velas horarias con ventanas causales, snapshot con offset explícito y diagnóstico de cadencia. Ver [fase 3 — features](docs/phase-03-features.md). Pendientes validación, universo histórico, BTC y disponibilidad de derivados.

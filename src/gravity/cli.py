@@ -61,8 +61,38 @@ def main():
     deriv.add_argument("--trade-id", required=True)
     deriv.add_argument("--offset", required=True)
     deriv.add_argument("--output", type=Path)
+    init = sub.add_parser("batch-init")
+    init.add_argument("--plan", type=Path, required=True)
+    init.add_argument("--state", type=Path, required=True)
+    init.add_argument("--root", type=Path, default=Path("data/raw/binance/um"))
+    for command in ("batch-audit","batch-collect"):
+        batch = sub.add_parser(command)
+        batch.add_argument("--state", type=Path, required=True)
+        batch.add_argument("--limit", type=int)
+        batch.add_argument("--retry-errors", action="store_true")
+    stat = sub.add_parser("batch-status")
+    stat.add_argument("--state", type=Path, required=True)
+    exp = sub.add_parser("batch-export")
+    exp.add_argument("--state", type=Path, required=True)
+    exp.add_argument("--audit", type=Path, required=True)
+    exp.add_argument("--manifest", type=Path, required=True)
     args = parser.parse_args()
     try:
+        if args.command.startswith("batch-"):
+            import sys
+            from gravity import batch
+            if args.command == "batch-init":
+                result = batch.initialize(args.plan,args.state,args.root)
+            elif args.command == "batch-status":
+                result = batch.status(args.state)
+            elif args.command == "batch-export":
+                result = batch.export(args.state,args.audit,args.manifest)
+            else:
+                result = batch.run(args.state,args.command.removeprefix("batch-"),
+                                   args.limit,args.retry_errors,
+                                   progress=lambda line: print(line,file=sys.stderr,flush=True))
+            print(json.dumps(result,indent=2))
+            return 0
         if args.command == "derivatives":
             from gravity.derivatives import derivatives_report
             result = derivatives_report(args.database,args.catalog,args.trade_id,args.offset)

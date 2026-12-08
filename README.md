@@ -160,3 +160,7 @@ Operador confirmó 18/18 pruebas y 135/135 archivos normalizados (21.195 filas).
 ## Estado — diagnóstico de derivados
 
 Operador confirmó 28/28 pruebas y 66/66 archivos BTC alineados con BLUR. Se añade diagnóstico retrospectivo de funding, OI y ratios con escenarios de offset explícitos; no son predictores point-in-time. Ver [fase 3 — derivados](docs/phase-03-derivatives.md). Próxima expansión: plan de todos los activos observados y recolección reanudable.
+
+## Estado — recolección reanudable
+
+35/35 pruebas y diagnóstico BLUR reportados por el operador. Plan de 4.388 archivos para activos observados. Se añade journal SQLite para auditoría/colección por lotes, reanudación y exportación. Ver [fase 3 — lotes](docs/phase-03-batch.md). Pendientes pruebas, piloto, cobertura efectiva y universo de control.

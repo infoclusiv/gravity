@@ -180,3 +180,7 @@ Operador confirmó 4.383 archivos normalizados sin errores (682.634 filas). Se a
 ## Estado — velas diarias mensuales
 
 57/57 pruebas e inventario inicial de 923 candidatos reportados. Se amplía compatibilidad de nombres y se añade plan mensual de velas 1d, con piloto y reconciliación. Ver [fase 4 — archivos mensuales](docs/phase-04-monthly.md). Pendiente validación y auditoría eficiente del universo completo.
+
+## Estado — auditoría por índice del universo
+
+63/63 pruebas reportadas, 943 candidatos y piloto 62/62 normalizado. Plan completo 16.974 ZIP. Se añade auditoría positiva por índice S3, con evidencia persistente y HEAD para ausencias. Ver [fase 4 — auditoría por índice](docs/phase-04-index.md). Pendiente piloto real y rankings.

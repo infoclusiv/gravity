@@ -94,6 +94,10 @@ def main():
     up.add_argument("--as-of",type=date.fromisoformat,required=True)
     up.add_argument("--offset",action="append",required=True)
     up.add_argument("--symbol",action="append")
+    idx = sub.add_parser("batch-index-audit")
+    idx.add_argument("--state",type=Path,required=True)
+    idx.add_argument("--limit",type=int)
+    idx.add_argument("--retry-errors",action="store_true")
     args = parser.parse_args()
     try:
         if args.command == "universe-plan":
@@ -117,6 +121,12 @@ def main():
         if args.command == "reconcile":
             from gravity.reconcile import reconcile
             print(json.dumps(reconcile(args.plan,args.audit,args.manifest,args.database,args.output),indent=2))
+            return 0
+        if args.command == "batch-index-audit":
+            import sys
+            from gravity.index_audit import run_index
+            print(json.dumps(run_index(args.state,args.limit,args.retry_errors,
+                                      progress=lambda line: print(line,file=sys.stderr,flush=True)),indent=2))
             return 0
         if args.command.startswith("batch-"):
             import sys

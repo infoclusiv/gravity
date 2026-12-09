@@ -9,6 +9,8 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.request import Request, urlopen
+from urllib.parse import quote
+from gravity.symbols import valid_usdt_symbol
 
 from gravity.coverage import BASE, INTERVALS
 
@@ -25,27 +27,30 @@ def archive_path(row):
     """Reconstruct allowed paths, never trust arbitrary audit URLs."""
     symbol, dataset, period, partition = (row[k] for k in
         ("symbol", "dataset", "period", "partition"))
-    if not re.fullmatch(r"[A-Z0-9]{2,30}USDT", symbol):
+    if not valid_usdt_symbol(symbol):
         raise ValueError("Invalid symbol")
-    if dataset == "fundingRate" and partition == "monthly":
+    if partition == "monthly":
         if not re.fullmatch(r"\d{4}-\d{2}", period):
             raise ValueError("Invalid monthly period")
-        date.fromisoformat(period + "-01")
-        rel = f"monthly/fundingRate/{symbol}/{symbol}-fundingRate-{period}.zip"
-    elif partition == "daily" and dataset in {"metrics", "klines"}:
-        if date.fromisoformat(period).isoformat() != period:
+        date.fromisoformat(period+"-01")
+    elif partition == "daily":
+        if date.fromisoformat(period).isoformat()!=period:
             raise ValueError("Invalid daily period")
-        if dataset == "metrics":
-            rel = f"daily/metrics/{symbol}/{symbol}-metrics-{period}.zip"
-        else:
-            matches = [f"daily/klines/{symbol}/{i}/{symbol}-{i}-{period}.zip"
-                       for i in INTERVALS]
-            rel = next((p for p in matches if row["url"] == f"{BASE}/{p}"), None)
-            if rel is None:
-                raise ValueError("Invalid kline path")
+    else:
+        raise ValueError("Unsupported partition")
+    if dataset == "fundingRate" and partition == "monthly":
+        rel = f"monthly/fundingRate/{symbol}/{symbol}-fundingRate-{period}.zip"
+    elif dataset == "metrics" and partition == "daily":
+        rel = f"daily/metrics/{symbol}/{symbol}-metrics-{period}.zip"
+    elif dataset == "klines":
+        matches = [f"{partition}/klines/{symbol}/{i}/{symbol}-{i}-{period}.zip"
+                   for i in INTERVALS]
+        rel = next((p for p in matches if row["url"] == f"{BASE}/{quote(p,safe='/')}"),None)
+        if rel is None:
+            raise ValueError("Invalid kline path")
     else:
         raise ValueError("Unsupported dataset or partition")
-    if row["url"] != f"{BASE}/{rel}":
+    if row["url"] != f"{BASE}/{quote(rel,safe='/')}":
         raise ValueError("Unexpected archive URL")
     return Path(rel)
 
@@ -84,7 +89,7 @@ def expected_checksum(url, filename, opener, timeout):
         payload = response.read(4097)
     if len(payload) > 4096:
         raise ValueError("Oversized checksum")
-    parts = payload.decode("ascii").strip().split()
+    parts = payload.decode("utf-8").strip().split()
     if len(parts) != 2 or not re.fullmatch(r"[a-fA-F0-9]{64}", parts[0]):
         raise ValueError("Invalid checksum format")
     if parts[1].lstrip("*") != filename:

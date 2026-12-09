@@ -176,3 +176,7 @@ Operador confirmó 4.383 archivos normalizados sin errores (682.634 filas). Se a
 ## Estado — inventario del universo histórico
 
 52/52 pruebas y 56 escenarios reportados; perfiles v2 con 56 referencias BTC frescas. Se añade descubrimiento de candidatos por archivo histórico, exchangeInfo y catálogo, con captura de evidencia y sonda de frescura. Ver [fase 4 — universo](docs/phase-04-universe.md). Elegibilidad histórica, rankings y discrepancias de identidad siguen pendientes.
+
+## Estado — velas diarias mensuales
+
+57/57 pruebas e inventario inicial de 923 candidatos reportados. Se amplía compatibilidad de nombres y se añade plan mensual de velas 1d, con piloto y reconciliación. Ver [fase 4 — archivos mensuales](docs/phase-04-monthly.md). Pendiente validación y auditoría eficiente del universo completo.

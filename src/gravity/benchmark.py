@@ -26,7 +26,7 @@ def benchmark_plan(audit, symbol="BTCUSDT"):
             if row["dataset"] != "klines":
                 continue
             interval = path.parent.name
-            if interval != "1h":
+            if interval != "1h" or row["partition"] != "daily":
                 continue
             period = row["period"]
             url = f"{BASE}/daily/klines/{symbol}/{interval}/{symbol}-{interval}-{period}.zip"

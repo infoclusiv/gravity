@@ -47,7 +47,7 @@ def summarize_file(spec, audit, collection, groups):
             result["provenance_mismatch_rows"]+=n
             continue
         if step:
-            if day*86400000==start:
+            if start<=day*86400000<end:
                 result["distinct_in_grid"]+=unique-off_grid
                 result["extra_or_off_grid_rows"]+=off_grid
             else:

@@ -88,8 +88,19 @@ def main():
     uni.add_argument("--catalog",type=Path,required=True)
     uni.add_argument("--output",type=Path,required=True)
     uni.add_argument("--as-of",type=date.fromisoformat,required=True)
+    up = sub.add_parser("universe-plan")
+    for name in ("catalog","candidates","output"):
+        up.add_argument("--"+name,type=Path,required=True)
+    up.add_argument("--as-of",type=date.fromisoformat,required=True)
+    up.add_argument("--offset",action="append",required=True)
+    up.add_argument("--symbol",action="append")
     args = parser.parse_args()
     try:
+        if args.command == "universe-plan":
+            from gravity.universe_plan import universe_plan
+            print(json.dumps(universe_plan(args.catalog,args.candidates,args.output,args.as_of,
+                                           args.offset,args.symbol),indent=2))
+            return 0
         if args.command == "universe-inventory":
             import sys
             from gravity.universe import build_inventory

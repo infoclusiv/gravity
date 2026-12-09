@@ -46,9 +46,9 @@ class UniverseTests(unittest.TestCase):
     def test_current_status_does_not_exclude(self):
         rows,unsupported=inventory_rows({"OLDUSDT","BTCUSDT"},{"OLDUSDT","测试USDT"},
             {"BTCUSDT":{"status":"TRADING"},"NEWUSDT":{"status":"PENDING_TRADING"}},{"OBSUSDT"})
-        self.assertEqual({r["symbol"] for r in rows},{"OLDUSDT","BTCUSDT","NEWUSDT","OBSUSDT"})
+        self.assertEqual({r["symbol"] for r in rows},{"OLDUSDT","BTCUSDT","NEWUSDT","OBSUSDT","测试USDT"})
         self.assertTrue(all(r["historical_eligibility"]=="unverified" for r in rows))
-        self.assertEqual(unsupported,["测试USDT"])
+        self.assertEqual(unsupported,[])
 
     def test_stale_sentinel(self):
         p=PREFIXES["daily"]+"BTCUSDT/1d/"

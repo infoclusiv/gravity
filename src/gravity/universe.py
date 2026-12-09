@@ -11,6 +11,7 @@ from urllib.request import Request, urlopen
 
 from gravity.catalog import read_catalog
 from gravity.collector import sha256_file
+from gravity.symbols import valid_usdt_symbol
 
 BUCKET = "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision"
 EXCHANGE = "https://fapi.binance.com/fapi/v1/exchangeInfo"
@@ -18,7 +19,6 @@ PREFIXES = {
     "daily": "data/futures/um/daily/klines/",
     "monthly": "data/futures/um/monthly/klines/",
 }
-SYMBOL = re.compile(r"[A-Z0-9]{2,30}USDT")
 MAX_RESPONSE = 32 * 1024 * 1024
 NS = {"s":"http://s3.amazonaws.com/doc/2006-03-01/"}
 
@@ -126,7 +126,7 @@ def inventory_rows(daily,monthly,current,observed):
         meta=current.get(symbol,{})
         if not (symbol.endswith("USDT") or meta.get("quoteAsset")=="USDT" or symbol in observed):
             continue
-        if not SYMBOL.fullmatch(symbol):
+        if not valid_usdt_symbol(symbol):
             unsupported.append(symbol)
             continue
         sources=[name for name,group in (("daily_archive",daily),("monthly_archive",monthly),
@@ -206,6 +206,7 @@ def build_inventory(catalog:Path,output:Path,as_of:date,get=fetch,progress=None)
              "archive_usdt_not_in_current_exchange_info":sum((r["daily_archive_index"] or r["monthly_archive_index"]) and not r["current_exchange_info"] for r in rows) if states["exchange"]=="retrieved" else None,
              "observed_symbols":len(observed),"observed_not_in_archive_index":sorted(observed-listed),
              "unsupported_usdt_symbol_names":unsupported,
+             "dated_contract_names":sorted(s for s in unsupported if re.fullmatch(r".+USDT_\d{6}",s)),
              "freshness":check,"catalog_sha256":sha256_file(catalog),"evidence":evidence,
              "historical_eligibility_verified":False,"research_ready":False,
              "note":"Candidate discovery at retrieval time, not point-in-time membership. Current metadata is never backdated. No candidate excluded for current status/type."}

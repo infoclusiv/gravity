@@ -172,3 +172,7 @@ Operador confirmó 28/28 pruebas y 66/66 archivos BTC alineados con BLUR. Se añ
 ## Estado — expedientes por posición
 
 Operador confirmó 4.383 archivos normalizados sin errores (682.634 filas). Se agrega perfil por posición/offset desde base existente, con separación de features, derivados retrospectivos y resultados observados. Ver [fase 3 — expedientes](docs/phase-03-profiles.md). Pendientes pruebas locales, reconciliación y referencia BTC completa.
+
+## Estado — inventario del universo histórico
+
+52/52 pruebas y 56 escenarios reportados; perfiles v2 con 56 referencias BTC frescas. Se añade descubrimiento de candidatos por archivo histórico, exchangeInfo y catálogo, con captura de evidencia y sonda de frescura. Ver [fase 4 — universo](docs/phase-04-universe.md). Elegibilidad histórica, rankings y discrepancias de identidad siguen pendientes.

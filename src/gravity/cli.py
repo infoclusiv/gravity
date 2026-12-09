@@ -84,8 +84,19 @@ def main():
         prof.add_argument("--"+name,type=Path,required=True)
     prof.add_argument("--offset",action="append",required=True)
     prof.add_argument("--benchmark-db",type=Path)
+    uni = sub.add_parser("universe-inventory")
+    uni.add_argument("--catalog",type=Path,required=True)
+    uni.add_argument("--output",type=Path,required=True)
+    uni.add_argument("--as-of",type=date.fromisoformat,required=True)
     args = parser.parse_args()
     try:
+        if args.command == "universe-inventory":
+            import sys
+            from gravity.universe import build_inventory
+            result = build_inventory(args.catalog,args.output,args.as_of,
+                                     progress=lambda line: print(line,file=sys.stderr,flush=True))
+            print(json.dumps(result,indent=2))
+            return 1 if result["source_errors"] else 0
         if args.command == "profiles":
             import sys
             from gravity.profiler import profiles
